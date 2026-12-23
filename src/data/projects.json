@@ -33,11 +33,7 @@
     },
     "gallery": [],
     "technologies": ["react", "javascript", "tailwindcss"],
-    "features": [
-      "Histórico de operações",
-      "Entrada via teclado ou mouse",
-      "Interface responsiva"
-    ],
+    "features": ["Histórico de operações", "Entrada via teclado ou mouse", "Interface responsiva"],
     "links": {
       "github": "https://github.com/hugopereira-cs/calculadora-react-dio",
       "live": "https://hugopereira-cs.github.io/calculadora-react-dio/"
@@ -56,11 +52,7 @@
     },
     "gallery": [],
     "technologies": ["react", "typescript", "tailwindcss"],
-    "features": [
-      "Internacionalização (i18n)",
-      "Design responsivo",
-      "Modo escuro e claro"
-    ],
+    "features": ["Internacionalização (i18n)", "Design responsivo", "Modo escuro e claro"],
     "links": {
       "github": "https://github.com/hugopereira-cs/paises-da-copa",
       "live": "https://hugopereira-cs.github.io/paises-da-copa/"
@@ -72,23 +64,24 @@
     "slug": "customer-app",
     "title": "Customer App",
     "summary": "Aplicação full stack para gerenciamento de clientes.",
-    "description": "Projeto CRUD completo para gerenciamento de clientes, com front-end com React e back-end com Node.js.",
+    "description": "Projeto CRUD completo para gerenciamento de clientes, com autenticação com JWT.",
     "cover": {
-      "src": "/images/projects/customer-app-v2.png",
-      "alt": "Captura de tela do projeto Site Países da Copa"
+      "src": "/images/projects/customer-app-v3.png",
+      "alt": "Captura de tela do projeto Customer App"
     },
     "gallery": [],
     "technologies": ["react", "typescript", "mongodb"],
     "features": [
-      "CRUD completo",
-      "Front-end + Back-end",
-      "Salva dados no MongoDB"
+      "React + Express + MongoDB",
+      "Autenticação JWT",
+      "Controle de acesso por papeis (RBAC)"
     ],
     "links": {
-      "github": "https://github.com/hugopereira-cs/customer-app-ui"
+      "github": "https://github.com/hugopereira-cs/customer-app-ui",
+      "live": "https://customer-app-ui.vercel.app/"
     },
     "featured": true,
-    "order": 4
+    "order": 2
   },
   {
     "slug": "meu-portfolio",
@@ -100,7 +93,7 @@
       "alt": "Captura de tela do meu Portfolio"
     },
     "gallery": [],
-    "technologies": ["nextjs", "typescript", "tailwindcss"],
+    "technologies": ["nextjs", "typescript", "vitest"],
     "features": [
       "Temas claro e escuro",
       "Filtro de projetos por tecnologia",
@@ -132,6 +125,6 @@
       "github": "https://github.com/hugopereira-cs/football-api"
     },
     "featured": true,
-    "order": 2
+    "order": 4
   }
 ]

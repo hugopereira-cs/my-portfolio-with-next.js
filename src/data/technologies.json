@@ -93,5 +93,11 @@
     "name": "Cypress",
     "category": "tools",
     "showInSkills": false
+  },
+  {
+    "slug": "vitest",
+    "name": "Vitest",
+    "category": "tools",
+    "showInSkills": false
   }
 ]
