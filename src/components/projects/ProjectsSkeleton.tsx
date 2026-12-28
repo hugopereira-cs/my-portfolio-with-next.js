@@ -1,42 +1,54 @@
 import { Skeleton } from "@/components/ui/Skeleton";
 
-export function ProjectsSkeleton() {
-  const skeletonCards = ["project-1", "project-2", "project-3", "project-4"];
+const SKELETON_CHIPS = [
+  { id: "chip-all", width: "w-20" },
+  { id: "chip-1", width: "w-28" },
+  { id: "chip-2", width: "w-24" },
+  { id: "chip-3", width: "w-28" },
+  { id: "chip-4", width: "w-20" },
+  { id: "chip-5", width: "w-24" },
+];
 
+const SKELETON_CARDS = ["project-1", "project-2", "project-3", "project-4"];
+
+export function ProjectsSkeleton() {
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col gap-3 rounded-xl border border-foreground/10 p-4 sm:flex-row sm:items-end">
-        <div className="flex flex-1 flex-col gap-2">
-          <Skeleton className="h-4 w-40" />
-          <Skeleton className="h-10 w-full rounded-md" />
+    <div className="space-y-6">
+      <div className="space-y-3">
+        <Skeleton className="h-4 w-44" />
+        <div className="flex items-center gap-2 overflow-hidden sm:flex-wrap" aria-hidden="true">
+          {SKELETON_CHIPS.map((chip) => (
+            <Skeleton key={chip.id} className={`h-8 shrink-0 rounded-lg ${chip.width}`} />
+          ))}
         </div>
-        <Skeleton className="h-10 w-full rounded-md sm:w-36" />
       </div>
 
-      <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {skeletonCards.map((card) => (
-          <li key={card}>
-            <article className="flex h-full flex-col overflow-hidden rounded-xl border border-foreground/10 bg-background shadow-sm">
-              <Skeleton className="aspect-video w-full rounded-none" />
+      <Skeleton className="h-4 w-28" />
 
-              <div className="flex flex-1 flex-col gap-5 p-5">
+      <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {SKELETON_CARDS.map((card) => (
+          <li key={card}>
+            <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface">
+              <Skeleton className="aspect-video w-full rounded-none border-b border-border" />
+
+              <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
                 <div>
-                  <Skeleton className="h-6 w-3/4" />
-                  <div className="mt-3 space-y-2">
+                  <Skeleton className="h-7 w-3/4" />
+                  <div className="mt-2.5 space-y-2">
                     <Skeleton className="h-4 w-full" />
                     <Skeleton className="h-4 w-5/6" />
                   </div>
                 </div>
 
-                <ul className="flex flex-wrap gap-2" aria-hidden="true">
+                <ul className="flex flex-wrap gap-1.5" aria-hidden="true">
                   <li>
-                    <Skeleton className="h-6 w-16 rounded-full" />
+                    <Skeleton className="h-6 w-16 rounded-md" />
                   </li>
                   <li>
-                    <Skeleton className="h-6 w-20 rounded-full" />
+                    <Skeleton className="h-6 w-20 rounded-md" />
                   </li>
                   <li>
-                    <Skeleton className="h-6 w-14 rounded-full" />
+                    <Skeleton className="h-6 w-14 rounded-md" />
                   </li>
                 </ul>
 
@@ -52,9 +64,9 @@ export function ProjectsSkeleton() {
                   </li>
                 </ul>
 
-                <div className="mt-auto flex gap-3 border-t border-foreground/10 pt-4">
-                  <Skeleton className="h-9 w-24 rounded-md" />
-                  <Skeleton className="h-9 w-32 rounded-md" />
+                <div className="mt-auto flex flex-wrap gap-2.5 border-t border-border pt-4">
+                  <Skeleton className="h-9 w-32 rounded-lg" />
+                  <Skeleton className="h-9 w-28 rounded-lg" />
                 </div>
               </div>
             </article>

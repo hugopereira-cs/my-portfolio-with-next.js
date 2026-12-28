@@ -15,7 +15,7 @@ vi.mock("next/navigation", () => ({
 import { TechnologyFilter } from "@/components/projects/TechnologyFilter";
 import type { Technology } from "@/types";
 
-const technologies: Technology[] = [
+const TECHNOLOGIES: Technology[] = [
   {
     slug: "react",
     name: "React",
@@ -28,6 +28,12 @@ const technologies: Technology[] = [
     category: "language",
     showInSkills: true,
   },
+  {
+    slug: "python",
+    name: "Python",
+    category: "language",
+    showInSkills: true,
+  },
 ];
 
 afterEach(cleanup);
@@ -37,53 +43,78 @@ beforeEach(() => {
 });
 
 describe("TechnologyFilter", () => {
-  it("renders the technology options and keeps the selected technology", () => {
-    render(<TechnologyFilter technologies={technologies} selectedTech="react" />);
+  it("renders 'Todas' and technology chips with accurate aria-pressed state", () => {
+    render(
+      <TechnologyFilter
+        technologies={TECHNOLOGIES}
+        selectedTech=""
+        projectCounts={{ react: 4, typescript: 5, python: 0 }}
+        totalProjects={6}
+      />
+    );
 
-    const select = screen.getByRole<HTMLSelectElement>("combobox", {
-      name: "Filtrar por tecnologia",
-    });
+    const allChip = screen.getByRole("button", { name: "Todas" });
+    const reactChip = screen.getByRole("button", { name: "React" });
+    const tsChip = screen.getByRole("button", { name: "TypeScript" });
 
-    expect(select.value).toBe("react");
-    expect(screen.getByRole("option", { name: "Todas as tecnologias" })).toBeTruthy();
-    expect(screen.getByRole("option", { name: "TypeScript" })).toBeTruthy();
+    expect(allChip.getAttribute("aria-pressed")).toBe("true");
+    expect(reactChip.getAttribute("aria-pressed")).toBe("false");
+    expect(tsChip.getAttribute("aria-pressed")).toBe("false");
+    expect(allChip.textContent).toContain("6");
+    expect(reactChip.textContent).toContain("4");
+    expect(tsChip.textContent).toContain("5");
+    expect(screen.queryByRole("button", { name: "Python" })).toBeNull();
   });
 
-  it("navigates with the chosen technology only after applying the filter", async () => {
+  it("marks the selected technology chip as pressed", () => {
+    render(<TechnologyFilter technologies={TECHNOLOGIES} selectedTech="react" />);
+
+    expect(screen.getByRole("button", { name: "Todas" }).getAttribute("aria-pressed")).toBe(
+      "false"
+    );
+    expect(screen.getByRole("button", { name: "React" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: "TypeScript" }).getAttribute("aria-pressed")).toBe(
+      "false"
+    );
+  });
+
+  it("navigates immediately when clicking a technology chip", async () => {
     const user = userEvent.setup();
-    render(<TechnologyFilter technologies={technologies} selectedTech="" />);
+    render(<TechnologyFilter technologies={TECHNOLOGIES} selectedTech="" />);
 
-    const select = screen.getByRole("combobox", { name: "Filtrar por tecnologia" });
-    await user.selectOptions(select, "react");
-
-    expect(push).not.toHaveBeenCalled();
-
-    await user.click(screen.getByRole("button", { name: "Aplicar filtro" }));
+    await user.click(screen.getByRole("button", { name: "React" }));
 
     expect(push).toHaveBeenCalledWith("/projects?tech=react", { scroll: false });
   });
 
-  it("navigates to all projects when applying the empty selection", async () => {
+  it("clears the filter when clicking the currently active chip", async () => {
     const user = userEvent.setup();
-    render(<TechnologyFilter technologies={technologies} selectedTech="" />);
+    render(<TechnologyFilter technologies={TECHNOLOGIES} selectedTech="react" />);
 
-    await user.click(screen.getByRole("button", { name: "Aplicar filtro" }));
+    await user.click(screen.getByRole("button", { name: "React" }));
 
     expect(push).toHaveBeenCalledWith("/projects", { scroll: false });
   });
 
-  it("shows the clear button for an active filter and clears it", async () => {
+  it("navigates to all projects when clicking 'Todas'", async () => {
     const user = userEvent.setup();
-    render(<TechnologyFilter technologies={technologies} selectedTech="react" />);
+    render(<TechnologyFilter technologies={TECHNOLOGIES} selectedTech="typescript" />);
 
-    await user.click(screen.getByRole("button", { name: "Limpar" }));
+    await user.click(screen.getByRole("button", { name: "Todas" }));
 
     expect(push).toHaveBeenCalledWith("/projects", { scroll: false });
   });
 
-  it("does not show the clear button when no filter is active", () => {
-    render(<TechnologyFilter technologies={technologies} selectedTech="" />);
+  it("shows 'Limpar filtro' only when a filter is active and clears it on click", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<TechnologyFilter technologies={TECHNOLOGIES} selectedTech="" />);
 
-    expect(screen.queryByRole("button", { name: "Limpar" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Limpar filtro" })).toBeNull();
+
+    rerender(<TechnologyFilter technologies={TECHNOLOGIES} selectedTech="react" />);
+
+    await user.click(screen.getByRole("button", { name: "Limpar filtro" }));
+
+    expect(push).toHaveBeenCalledWith("/projects", { scroll: false });
   });
 });

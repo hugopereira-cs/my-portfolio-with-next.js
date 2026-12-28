@@ -1,74 +1,93 @@
+import { ArrowUpRight, Code2 } from "lucide-react";
 import Image from "next/image";
+import { Button } from "@/components/ui/Button";
+import { TechTag } from "@/components/ui/TechTag";
 import type { Project } from "@/types";
 
-type ProjectCardProps = {
+export type ProjectCardProps = {
   project: Project;
+  index?: string;
+  showFeatures?: boolean;
   loadImageEagerly?: boolean;
 };
 
-export function ProjectCard({ project, loadImageEagerly = false }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  index,
+  showFeatures = true,
+  loadImageEagerly = false,
+}: ProjectCardProps) {
+  const cardIndex = index ?? String(project.order).padStart(2, "0");
+
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-foreground/10 bg-background shadow-sm">
-      <div className="relative aspect-video bg-foreground/5">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-border-strong">
+      <div className="relative aspect-video border-b border-border bg-surface-subtle">
         <Image
           src={project.cover.src}
           alt={project.cover.alt}
           fill
-          sizes="(max-width: 1024px) 100vw, 512px"
-          loading={loadImageEagerly ? "eager" : "lazy"}
+          sizes="(max-width: 768px) 100vw, 512px"
+          {...(loadImageEagerly
+            ? { preload: true, fetchPriority: "high" as const }
+            : { loading: "lazy" as const })}
           className="object-cover"
         />
+        <span
+          aria-hidden="true"
+          className="absolute top-3 left-3 rounded-md border border-border bg-surface/90 px-2 py-0.5 font-mono text-xs text-ink-muted backdrop-blur-xs"
+        >
+          {cardIndex}
+        </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-5 p-5">
+      <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight">{project.title}</h2>
-          <p className="mt-2 leading-relaxed text-foreground/70">{project.summary}</p>
+          <h2 className="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+            {project.title}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">
+            {project.summary}
+          </p>
         </div>
 
         <ul
           aria-label={`Tecnologias utilizadas em ${project.title}`}
-          className="flex flex-wrap gap-2"
+          className="flex flex-wrap gap-1.5"
         >
           {project.technologies.map((technology) => (
-            <li
-              key={technology.slug}
-              className="rounded-full bg-foreground/5 px-3 py-1 text-xs font-medium text-foreground/80"
-            >
-              {technology.name}
+            <li key={technology.slug}>
+              <TechTag slug={technology.slug} label={technology.name} tone="neutral" />
             </li>
           ))}
         </ul>
 
-        {project.features.length > 0 && (
-          <ul className="list-inside list-disc space-y-1 text-sm text-foreground/70">
+        {showFeatures && project.features.length > 0 ? (
+          <ul className="space-y-1.5 text-sm text-ink-secondary">
             {project.features.map((feature) => (
-              <li key={feature}>{feature}</li>
+              <li key={feature} className="flex items-start gap-2">
+                <span
+                  aria-hidden="true"
+                  className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink-muted"
+                />
+                <span>{feature}</span>
+              </li>
             ))}
           </ul>
-        )}
+        ) : null}
 
-        <div className="mt-auto flex flex-wrap gap-3 border-t border-foreground/10 pt-4">
-          <a
-            href={project.links.github}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-md px-3 py-2 text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
-          >
+        <div className="mt-auto flex flex-wrap gap-2.5 border-t border-border pt-4">
+          {project.links.live ? (
+            <Button href={project.links.live} tone="accent" size="sm" external>
+              Ver aplicação
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="sr-only"> de {project.title} (abre em nova aba)</span>
+            </Button>
+          ) : null}
+          <Button href={project.links.github} tone="outline" size="sm" external>
+            <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
             Ver código
             <span className="sr-only"> de {project.title} no GitHub (abre em nova aba)</span>
-          </a>
-          {project.links.live && (
-            <a
-              href={project.links.live}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-md px-3 py-2 text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
-            >
-              Ver Aplicação
-              <span className="sr-only"> de {project.title} (abre em nova aba)</span>
-            </a>
-          )}
+          </Button>
         </div>
       </div>
     </article>

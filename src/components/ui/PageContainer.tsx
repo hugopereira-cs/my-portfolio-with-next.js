@@ -1,25 +1,15 @@
 import type { ElementType, ReactNode } from "react";
+import { twMerge } from "tailwind-merge";
 
-type PageContainerProps = {
+export interface PageContainerProps {
   children: ReactNode;
   className?: string;
   as?: ElementType;
-};
+}
 
-export function PageContainer({
-  children,
-  className = "",
-  as: Component = "main",
-}: PageContainerProps) {
+export function PageContainer({ children, className, as: Component = "main" }: PageContainerProps) {
   return (
-    <Component
-      className={[
-        "mx-auto w-full max-w-5xl flex-1 px-6",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
+    <Component className={twMerge("mx-auto w-full max-w-[1040px] flex-1 px-5 sm:px-6", className)}>
       {children}
     </Component>
   );

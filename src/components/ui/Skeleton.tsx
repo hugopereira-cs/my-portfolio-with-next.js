@@ -3,9 +3,6 @@ import { twMerge } from "tailwind-merge";
 
 export function Skeleton({ className, ...props }: ComponentProps<"div">) {
   return (
-    <div
-      className={twMerge("bg-foreground/10 animate-pulse rounded-md", className)}
-      {...props}
-    />
+    <div className={twMerge("animate-pulse rounded-md bg-surface-subtle", className)} {...props} />
   );
 }

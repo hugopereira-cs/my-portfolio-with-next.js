@@ -1,92 +1,126 @@
 {
-	"name": "Hugo Pereira",
-	"role": "Desenvolvedor Full Stack",
+  "name": "Hugo Pereira",
+  "role": "Desenvolvedor Full Stack",
   "age": 34,
-	"slogan": "Criatividade em Código & Desenvolvimento Full Stack",
-	"location": "Paraíba do Sul, RJ",
-	"availability": "Em transição de carreira",
-	"about": "Desenvolvedor Full Stack com foco na criação de aplicações modernas, responsivas e bem estruturadas. Atualmente, busco uma oportunidade de estágio que me permita aplicar meus conhecimentos em projetos reais, desenvolver novas habilidades e dar os primeiros passos na minha carreira profissional em tecnologia. Possuo conhecimentos em Next.js, TypeScript, Node.js, Express, MongoDB, PostgreSQL e Cypress, além de familiaridade com controle de versão utilizando Git e GitHub. Conhecimentos desenvolvidos e aprimorados por meio de estudos e projetos pessoais.",
-	"photos": {
-		"hero": "/images/professional-photo.png",
-		"about": "/images/aboutSection.png"
-	},
-	"languages": [
-		{
-			"code": "pt",
-			"name": "Português",
-			"level": "native",
-			"levelLabel": "Nativo"
-		},
-		{
-			"code": "en",
-			"name": "Inglês",
-			"level": "intermediate",
-			"levelLabel": "Técnico / Intermediário"
-		},
-		{
-			"code": "it",
-			"name": "Italiano",
-			"level": "basic",
-			"levelLabel": "Básico"
-		}
-	],
-	"education": {
-		"degrees": [
-			{
-				"institution": "Estácio de Sá",
-				"course": "Ciência da Computação",
-				"status": "in_progress",
-				"startYear": 2024,
-				"expectedEndYear": 2028
-			}
-		],
-		"courses": [
-			{
-				"name": "Formação Node.js Fundamentals",
-				"platform": "DIO",
-				"hours": 30
-			},
-			{
-				"name": "Bootcamp Sem Parar Corpay - Back-end do Zero a Prática",
-				"platform": "DIO",
-				"hours": 43
-			},
-			{ "name": "Engenharia de Prompt", "platform": "Rocketseat", "hours": 2 },
-			{ "name": "Bootcamp Front-end do Zero", "platform": "DIO", "hours": 75 },
-			{ "name": "Fundamentos do React", "platform": "Rocketseat", "hours": 6 },
-			{
-				"name": "Formação JavaScript Developer",
-				"platform": "DIO",
-				"hours": 39
-			},
-			{ "name": "Formação React Developer", "platform": "DIO", "hours": 34 },
-			{ "name": "Introdução ao Tailwind CSS", "platform": "DIO", "hours": 3 },
-			{
-				"name": "Bootcamp Linux para Iniciante",
-				"platform": "DIO",
-				"hours": 30
-			}
-		]
-	},
-	"experience": [],
-	"contacts": [
-		{
-			"type": "linkedin",
-			"name": "LinkedIn",
-			"handle": "/hugopereiradev",
-			"url": "https://www.linkedin.com/in/hugopereiradev"
-		},
-		{
-			"type": "github",
-			"name": "GitHub",
-			"handle": "/hugopereira-cs",
-			"url": "https://github.com/hugopereira-cs"
-		},
-		{
-			"type": "email",
-			"name": "E-mail",
-			"handle": "hugo.pereira.codes@gmail.com",
-			"url": "mailto:hugo.pereira.codes@gmail.com"
-		}
-	]
+  "slogan": "Criatividade em Código & Desenvolvimento Full Stack",
+  "location": "Paraíba do Sul, RJ",
+  "availability": "Em transição de carreira",
+  "availabilityDetail": {
+    "headline": "Aberto a novas oportunidades",
+    "workModesSummary": "Remoto, híbrido ou presencial",
+    "description": "Aberto a trabalho remoto (todo o Brasil), híbrido ou presencial (disponível para mudança, com foco nos estados de Minas Gerais, São Paulo, Paraná e Santa Catarina).",
+    "timezone": "Horário de Brasília (UTC-3)"
+  },
+  "about": "Sou estudante de Ciência da Computação na Estácio (5º período), em transição de carreira, e desenvolvedor Full Stack focado na criação de aplicações modernas, responsivas e bem estruturadas. Atualmente, busco uma oportunidade de estágio para aplicar minha base técnica em projetos reais, evoluir com o time e dar os próximos passos na minha carreira em tecnologia. Trabalho com React, Next.js, TypeScript, Node.js, Express, MongoDB, PostgreSQL e Cypress, além de utilizar Git e GitHub para controle de versão — tecnologias que venho consolidando por meio de estudos e projetos pessoais. No dia a dia, uso o Google Antigravity como apoio de IA para acelerar o aprendizado e o desenvolvimento de aplicações, sempre analisando, validando e refinando cada linha de código gerada.",
+  "nextStep": {
+    "title": "Próximo passo",
+    "description": "Busco minha primeira oportunidade (estágio ou júnior) como Desenvolvedor Full Stack para aplicar meus conhecimentos em projetos reais, colaborar em equipe e evoluir na engenharia de software."
+  },
+  "photos": {
+    "hero": "/images/professional-photo.png",
+    "about": "/images/aboutSection.png",
+    "banner": "/images/banner.png"
+  },
+  "languages": [
+    {
+      "code": "pt",
+      "name": "Português",
+      "level": "native",
+      "levelLabel": "Nativo"
+    },
+    {
+      "code": "en",
+      "name": "Inglês",
+      "level": "intermediate",
+      "levelLabel": "Técnico / Intermediário"
+    },
+    {
+      "code": "it",
+      "name": "Italiano",
+      "level": "basic",
+      "levelLabel": "Básico"
+    }
+  ],
+  "education": {
+    "degrees": [
+      {
+        "institution": "Estácio de Sá",
+        "course": "Ciência da Computação",
+        "status": "in_progress",
+        "startYear": 2024,
+        "expectedEndYear": 2028
+      }
+    ],
+    "courses": [
+      {
+        "name": "Formação Node.js Fundamentals",
+        "platform": "DIO",
+        "hours": 30
+      },
+      {
+        "name": "Bootcamp Sem Parar Corpay - Back-end do Zero a Prática",
+        "platform": "DIO",
+        "hours": 43
+      },
+      {
+        "name": "Engenharia de Prompt",
+        "platform": "Rocketseat",
+        "hours": 2
+      },
+      {
+        "name": "Bootcamp Front-end do Zero",
+        "platform": "DIO",
+        "hours": 75
+      },
+      {
+        "name": "Fundamentos do React",
+        "platform": "Rocketseat",
+        "hours": 6
+      },
+      {
+        "name": "Formação JavaScript Developer",
+        "platform": "DIO",
+        "hours": 39
+      },
+      {
+        "name": "Formação React Developer",
+        "platform": "DIO",
+        "hours": 34
+      },
+      {
+        "name": "Introdução ao Tailwind CSS",
+        "platform": "DIO",
+        "hours": 3
+      },
+      {
+        "name": "Bootcamp Linux para Iniciante",
+        "platform": "DIO",
+        "hours": 30
+      }
+    ]
+  },
+  "experience": [],
+  "contacts": [
+    {
+      "type": "linkedin",
+      "name": "LinkedIn",
+      "handle": "/hugopereiradev",
+      "url": "https://www.linkedin.com/in/hugopereiradev",
+      "description": "Trajetória, atualizações e networking profissional."
+    },
+    {
+      "type": "github",
+      "name": "GitHub",
+      "handle": "/hugopereira-cs",
+      "url": "https://github.com/hugopereira-cs",
+      "description": "Código-fonte, repositórios e histórico de projetos."
+    },
+    {
+      "type": "email",
+      "name": "E-mail",
+      "handle": "hugo.pereira.codes@gmail.com",
+      "url": "mailto:hugo.pereira.codes@gmail.com",
+      "description": "Melhor canal para oportunidades, projetos e conversas técnicas."
+    }
+  ]
 }

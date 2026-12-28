@@ -3,24 +3,89 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ground: #f7f7f4;
+  --surface: #ffffff;
+  --surface-subtle: #efefea;
+  --surface-invert: #141413;
+
+  --ink: #141413;
+  --ink-secondary: #52524d;
+  --ink-muted: #64645e;
+  --ink-invert: #f7f7f4;
+
+  --border: #e2e2dc;
+  --border-strong: #c6c6be;
+
+  --accent: #1e40ff;
+  --accent-hover: #1432d6;
+  --accent-soft: #eef2ff;
+  --accent-border: #c7d2fe;
+  --accent-ink: #ffffff;
+
+  --status: #047857;
+  --status-soft: #ecfdf5;
+  --status-border: #a7f3d0;
 }
 
 :root.dark,
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --ground: #0e1014;
+  --surface: #161920;
+  --surface-subtle: #1e222b;
+  --surface-invert: #f2f2ee;
+
+  --ink: #f2f2ee;
+  --ink-secondary: #a6a9b3;
+  --ink-muted: #8e93a0;
+  --ink-invert: #0e1014;
+
+  --border: #262b36;
+  --border-strong: #3a4152;
+
+  --accent: #6e8bff;
+  --accent-hover: #8aa2ff;
+  --accent-soft: rgba(110, 139, 255, 0.14);
+  --accent-border: rgba(110, 139, 255, 0.35);
+  --accent-ink: #0e1014;
+
+  --status: #34d399;
+  --status-soft: rgba(52, 211, 153, 0.12);
+  --status-border: rgba(52, 211, 153, 0.3);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-invert: var(--surface-invert);
+
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-invert: var(--ink-invert);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-status: var(--status);
+  --color-status-soft: var(--status-soft);
+  --color-status-border: var(--status-border);
+
+  --color-background: var(--ground);
+  --color-foreground: var(--ink);
+
+  --font-display: var(--font-source-serif-4), Georgia, serif;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--ground);
+  color: var(--ink);
 }

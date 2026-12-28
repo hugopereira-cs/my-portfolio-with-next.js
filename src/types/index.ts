@@ -2,18 +2,20 @@
 // Tipos centrais dos dados locais do portfólio.
 // =============================================================================
 
-export type TechCategory =
-  | "language"
-  | "frontend"
-  | "backend"
-  | "database"
-  | "tools";
+export type TechCategory = "language" | "frontend" | "backend" | "database" | "tools";
 
 export type Technology = {
   slug: string;
   name: string;
   category: TechCategory;
   showInSkills: boolean;
+  featured?: boolean;
+};
+
+export type TechCategoryGroup = {
+  category: TechCategory;
+  label: string;
+  technologies: Technology[];
 };
 
 export type Project = {
@@ -64,6 +66,19 @@ export type Contact = {
   name: string;
   handle: string;
   url: string;
+  description?: string;
+};
+
+export type AvailabilityDetail = {
+  headline: string;
+  workModesSummary: string;
+  description: string;
+  timezone: string;
+};
+
+export type NextStep = {
+  title: string;
+  description: string;
 };
 
 export type Profile = {
@@ -73,10 +88,13 @@ export type Profile = {
   slogan: string;
   location: string;
   availability: string;
+  availabilityDetail: AvailabilityDetail;
   about: string;
+  nextStep: NextStep;
   photos: {
     hero: string;
     about: string;
+    banner: string;
   };
   languages: Language[];
   education: {
