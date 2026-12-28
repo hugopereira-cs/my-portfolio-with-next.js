@@ -89,7 +89,7 @@
     "summary": "Aplicação desenvolvida para apresentar meu perfil, conhecimentos e projetos.",
     "description": "Projeto desenvolvido com Next.js, TypeScript e Tailwind CSS.",
     "cover": {
-      "src": "/images/projects/portfolio-next-js.png",
+      "src": "/images/projects/portfolio-next-js-v2.png",
       "alt": "Captura de tela do meu Portfolio"
     },
     "gallery": [],
