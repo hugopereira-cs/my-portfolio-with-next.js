@@ -54,12 +54,16 @@ export function getProfile(): Profile {
   return profileData;
 }
 
-export function getTechnologies(params?: { skills?: boolean }): Technology[] {
-  if (params?.skills === undefined) {
+export function getTechnologies(params?: { skills?: boolean; featured?: boolean }): Technology[] {
+  if (params?.skills === undefined && params?.featured === undefined) {
     return TECHNOLOGIES;
   }
 
-  return TECHNOLOGIES.filter((technology) => technology.showInSkills === params.skills);
+  return TECHNOLOGIES.filter(
+    (technology) =>
+      (params?.skills === undefined || technology.showInSkills === params.skills) &&
+      (params?.featured === undefined || Boolean(technology.featured) === params.featured)
+  );
 }
 
 export function getProjects(params?: { featured?: boolean }): Project[] {

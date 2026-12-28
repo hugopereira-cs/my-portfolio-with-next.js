@@ -1,16 +1,16 @@
 import { ArrowRight } from "lucide-react";
+import { SkillItem } from "@/components/about/SkillItem";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { Button } from "@/components/ui/Button";
 import { HeroSection } from "@/components/ui/HeroSection";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TechTag } from "@/components/ui/TechTag";
-import { getProfile, getProjects, getSkillGroups } from "@/lib/data";
+import { getProfile, getProjects, getTechnologies } from "@/lib/data";
 
 export default function Home() {
   const profile = getProfile();
   const featuredProjects = getProjects({ featured: true }).slice(0, 3);
-  const skillGroups = getSkillGroups();
+  const featuredStack = getTechnologies({ skills: true, featured: true });
 
   return (
     <PageContainer className="flex flex-col gap-16 py-8 sm:gap-24 sm:py-12">
@@ -69,25 +69,16 @@ export default function Home() {
           }
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {skillGroups.map((group) => (
-            <div
-              key={group.category}
-              className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-5"
-            >
-              <h3 className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
-                {group.label}
-              </h3>
-              <ul aria-label={`Tecnologias de ${group.label}`} className="flex flex-wrap gap-2">
-                {group.technologies.map((technology) => (
-                  <li key={technology.slug}>
-                    <TechTag slug={technology.slug} label={technology.name} />
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <ul
+          aria-label="Tecnologias da stack principal"
+          className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
+        >
+          {featuredStack.map((technology) => (
+            <li key={technology.slug}>
+              <SkillItem technology={technology} />
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* Vamos conversar */}

@@ -9,6 +9,7 @@ export type Technology = {
   name: string;
   category: TechCategory;
   showInSkills: boolean;
+  featured?: boolean;
 };
 
 export type TechCategoryGroup = {

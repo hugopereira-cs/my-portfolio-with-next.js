@@ -9,7 +9,8 @@
     "slug": "typescript",
     "name": "TypeScript",
     "category": "language",
-    "showInSkills": true
+    "showInSkills": true,
+    "featured": true
   },
   {
     "slug": "python",
@@ -40,7 +41,8 @@
     "slug": "react",
     "name": "React",
     "category": "frontend",
-    "showInSkills": true
+    "showInSkills": true,
+    "featured": true
   },
   {
     "slug": "tailwindcss",
@@ -59,7 +61,8 @@
     "slug": "express",
     "name": "Express",
     "category": "backend",
-    "showInSkills": true
+    "showInSkills": true,
+    "featured": true
   },
   {
     "slug": "supabase",
@@ -78,15 +81,30 @@
     "slug": "postgresql",
     "name": "PostgreSQL",
     "category": "database",
-    "showInSkills": true
+    "showInSkills": true,
+    "featured": true
   },
 
-  { "slug": "git", "name": "Git", "category": "tools", "showInSkills": true },
+  {
+    "slug": "git",
+    "name": "Git",
+    "category": "tools",
+    "showInSkills": true,
+    "featured": true
+  },
   {
     "slug": "github",
     "name": "GitHub",
     "category": "tools",
-    "showInSkills": true
+    "showInSkills": true,
+    "featured": true
+  },
+  {
+    "slug": "antigravity",
+    "name": "Antigravity",
+    "category": "tools",
+    "showInSkills": true,
+    "featured": true
   },
   {
     "slug": "cypress",

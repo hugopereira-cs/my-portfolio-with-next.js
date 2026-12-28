@@ -58,6 +58,26 @@ describe("getTechnologies", () => {
     expect(hiddenFromSkills.every((technology) => !technology.showInSkills)).toBe(true);
     expect(skills.length + hiddenFromSkills.length).toBe(getTechnologies().length);
   });
+
+  it("filters technologies by featured status and combines with skills", () => {
+    const featured = getTechnologies({ featured: true });
+    const nonFeatured = getTechnologies({ featured: false });
+    const featuredSkills = getTechnologies({ skills: true, featured: true });
+
+    expect(featured.map((technology) => technology.slug)).toEqual([
+      "typescript",
+      "react",
+      "express",
+      "postgresql",
+      "git",
+      "github",
+      "antigravity",
+    ]);
+    expect(featured.every((technology) => Boolean(technology.featured))).toBe(true);
+    expect(nonFeatured.every((technology) => !technology.featured)).toBe(true);
+    expect(featured.length + nonFeatured.length).toBe(getTechnologies().length);
+    expect(featuredSkills).toEqual(featured);
+  });
 });
 
 describe("getProjects", () => {
@@ -129,6 +149,13 @@ describe("getSkillGroups", () => {
       0
     );
     expect(totalGroupedSkills).toBe(getTechnologies({ skills: true }).length);
+
+    const toolsGroup = groups.find((group) => group.category === "tools");
+    expect(toolsGroup?.technologies.map((technology) => technology.slug)).toEqual([
+      "git",
+      "github",
+      "antigravity",
+    ]);
   });
 });
 
