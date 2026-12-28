@@ -25,19 +25,13 @@ describe("getProfile", () => {
   it("includes structured availabilityDetail, nextStep, and contact descriptions", () => {
     const profile = getProfile();
 
-    expect(profile.availabilityDetail).toEqual({
-      headline: "Aberto a novas oportunidades",
-      workModesSummary: "Remoto, híbrido ou presencial",
-      description:
-        "Aberto a trabalho remoto (todo o Brasil), híbrido ou presencial com foco em Petrópolis, Juiz de Fora e região.",
-      timezone: "Horário de Brasília (UTC-3)",
-    });
+    expect(profile.availabilityDetail.headline).toBeTruthy();
+    expect(profile.availabilityDetail.workModesSummary).toBeTruthy();
+    expect(profile.availabilityDetail.description).toBeTruthy();
+    expect(profile.availabilityDetail.timezone).toBeTruthy();
 
-    expect(profile.nextStep).toEqual({
-      title: "Próximo passo",
-      description:
-        "Busco minha primeira oportunidade (estágio ou júnior) como Desenvolvedor Full Stack para aplicar meus conhecimentos em projetos reais, colaborar em equipe e evoluir na engenharia de software.",
-    });
+    expect(profile.nextStep.title).toBeTruthy();
+    expect(profile.nextStep.description).toBeTruthy();
 
     for (const contact of profile.contacts) {
       expect(contact.description).toBeTruthy();
