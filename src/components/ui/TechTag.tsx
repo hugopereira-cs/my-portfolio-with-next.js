@@ -25,7 +25,7 @@ export function TechTag({ label, slug, tone = "neutral", className }: TechTagPro
         className
       )}
     >
-      {slug ? <TechIcon slug={slug} className="h-3.5 w-3.5 shrink-0 opacity-85" /> : null}
+      {slug ? <TechIcon slug={slug} className="h-3.5 w-3.5 shrink-0 text-accent" /> : null}
       <span>{label}</span>
     </span>
   );

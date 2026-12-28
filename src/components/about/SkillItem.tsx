@@ -17,7 +17,7 @@ export function SkillItem({ technology, className }: SkillItemProps) {
     >
       <span
         aria-hidden="true"
-        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-subtle text-ink"
+        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent"
       >
         <TechIcon slug={technology.slug} className="h-[18px] w-[18px]" />
       </span>
