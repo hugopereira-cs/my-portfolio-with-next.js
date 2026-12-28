@@ -27,7 +27,9 @@ export function ProjectCard({
           alt={project.cover.alt}
           fill
           sizes="(max-width: 768px) 100vw, 512px"
-          loading={loadImageEagerly ? "eager" : "lazy"}
+          {...(loadImageEagerly
+            ? { preload: true, fetchPriority: "high" as const }
+            : { loading: "lazy" as const })}
           className="object-cover"
         />
         <span

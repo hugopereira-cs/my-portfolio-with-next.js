@@ -22,7 +22,8 @@ export function HeroSection({ profile }: HeroSectionProps) {
           src={photos.banner}
           alt={`Banner ilustrado de ${name}`}
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="(max-width: 1040px) 100vw, 1040px"
           className="object-cover object-center"
         />

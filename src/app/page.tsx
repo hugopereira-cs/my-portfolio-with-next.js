@@ -43,7 +43,6 @@ export default function Home() {
               project={project}
               index={String(idx + 1).padStart(2, "0")}
               showFeatures={false}
-              loadImageEagerly={idx === 0}
             />
           ))}
         </div>

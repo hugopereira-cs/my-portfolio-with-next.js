@@ -46,7 +46,8 @@ export default function AboutPage() {
               src={profile.photos.about}
               alt={`Foto de perfil de ${profile.name}`}
               fill
-              priority
+              preload
+              fetchPriority="high"
               sizes="(max-width: 640px) 160px, 192px"
               className="object-cover"
             />
