@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { getPortfolio, getProfile, getProjects, getTechnologies } from "@/lib/data";
+import {
+  getPortfolio,
+  getProfile,
+  getProjects,
+  getProjectTechnologyCounts,
+  getSkillGroups,
+  getTechnologies,
+  getTotalCourseHours,
+} from "@/lib/data";
 
 describe("getProfile", () => {
   it("returns the local profile with its main sections", () => {
@@ -9,8 +17,31 @@ describe("getProfile", () => {
     expect(profile.role).toBeTruthy();
     expect(profile.photos.hero).toBeTruthy();
     expect(profile.photos.about).toBeTruthy();
+    expect(profile.photos.banner).toBe("/images/banner.png");
     expect(profile.languages.length).toBeGreaterThan(0);
     expect(profile.contacts.length).toBeGreaterThan(0);
+  });
+
+  it("includes structured availabilityDetail, nextStep, and contact descriptions", () => {
+    const profile = getProfile();
+
+    expect(profile.availabilityDetail).toEqual({
+      headline: "Aberto a novas oportunidades",
+      workModesSummary: "Remoto, híbrido ou presencial",
+      description:
+        "Aberto a trabalho remoto (todo o Brasil), híbrido ou presencial com foco em Petrópolis, Juiz de Fora e região.",
+      timezone: "Horário de Brasília (UTC-3)",
+    });
+
+    expect(profile.nextStep).toEqual({
+      title: "Próximo passo",
+      description:
+        "Busco minha primeira oportunidade (estágio ou júnior) como Desenvolvedor Full Stack para aplicar meus conhecimentos em projetos reais, colaborar em equipe e evoluir na engenharia de software.",
+    });
+
+    for (const contact of profile.contacts) {
+      expect(contact.description).toBeTruthy();
+    }
   });
 });
 
@@ -75,5 +106,71 @@ describe("getPortfolio", () => {
     expect(portfolio.profile).toEqual(getProfile());
     expect(portfolio.projects).toEqual(getProjects());
     expect(portfolio.technologies).toEqual(getTechnologies());
+  });
+});
+
+describe("getSkillGroups", () => {
+  it("groups visible skills in the configured category order with Portuguese labels", () => {
+    const groups = getSkillGroups();
+
+    expect(groups.map((group) => ({ category: group.category, label: group.label }))).toEqual([
+      { category: "language", label: "Linguagens" },
+      { category: "frontend", label: "Front-end" },
+      { category: "backend", label: "Back-end" },
+      { category: "database", label: "Bancos de dados" },
+      { category: "tools", label: "Ferramentas" },
+    ]);
+
+    for (const group of groups) {
+      expect(group.technologies.length).toBeGreaterThan(0);
+      expect(
+        group.technologies.every(
+          (technology) => technology.showInSkills && technology.category === group.category
+        )
+      ).toBe(true);
+    }
+
+    const totalGroupedSkills = groups.reduce(
+      (total, group) => total + group.technologies.length,
+      0
+    );
+    expect(totalGroupedSkills).toBe(getTechnologies({ skills: true }).length);
+  });
+});
+
+describe("getProjectTechnologyCounts", () => {
+  it("counts how many projects use each technology slug", () => {
+    const counts = getProjectTechnologyCounts();
+    const projects = getProjects();
+
+    for (const [slug, count] of Object.entries(counts)) {
+      const expectedCount = projects.filter((project) =>
+        project.technologies.some((technology) => technology.slug === slug)
+      ).length;
+
+      expect(count).toBe(expectedCount);
+      expect(count).toBeGreaterThan(0);
+    }
+
+    expect(counts.typescript).toBe(5);
+    expect(counts.react).toBe(4);
+    expect(counts.tailwindcss).toBe(2);
+    expect(counts.nextjs).toBe(1);
+    expect(counts.python).toBeUndefined();
+  });
+});
+
+describe("getTotalCourseHours", () => {
+  it("sums the total hours of the given courses", () => {
+    const profile = getProfile();
+
+    expect(getTotalCourseHours(profile.education.courses)).toBe(262);
+    expect(getTotalCourseHours([])).toBe(0);
+    expect(
+      getTotalCourseHours([
+        { name: "Curso A", platform: "DIO", hours: 10 },
+        { name: "Curso B", platform: "Rocketseat", hours: 25 },
+      ])
+    ).toBe(35);
   });
 });

@@ -1,15 +1,39 @@
 import profileData from "@/data/profile.json";
 import projectsData from "@/data/projects.json";
 import technologiesData from "@/data/technologies.json";
-import type { Portfolio, Profile, Project, TechCategory, Technology } from "@/types";
+import type {
+  Course,
+  Portfolio,
+  Profile,
+  Project,
+  TechCategory,
+  TechCategoryGroup,
+  Technology,
+} from "@/types";
 
-const TECH_CATEGORIES = new Set(["language", "frontend", "backend", "database", "tools"]);
+const TECH_CATEGORY_ORDER: readonly TechCategory[] = [
+  "language",
+  "frontend",
+  "backend",
+  "database",
+  "tools",
+];
+
+const TECH_CATEGORY_LABELS: Record<TechCategory, string> = {
+  language: "Linguagens",
+  frontend: "Front-end",
+  backend: "Back-end",
+  database: "Bancos de dados",
+  tools: "Ferramentas",
+};
+
+const TECH_CATEGORIES = new Set<string>(TECH_CATEGORY_ORDER);
 
 function isTechCategory(category: string): category is TechCategory {
   return TECH_CATEGORIES.has(category);
 }
 
-const technologies: Technology[] = technologiesData.map((technology) => {
+const TECHNOLOGIES: Technology[] = technologiesData.map((technology) => {
   if (!isTechCategory(technology.category)) {
     throw new Error(
       `Categoria desconhecida "${technology.category}" para a tecnologia "${technology.slug}".`
@@ -22,7 +46,9 @@ const technologies: Technology[] = technologiesData.map((technology) => {
   };
 });
 
-const technologiesBySlug = new Map(technologies.map((technology) => [technology.slug, technology]));
+const TECHNOLOGIES_BY_SLUG = new Map(
+  TECHNOLOGIES.map((technology) => [technology.slug, technology])
+);
 
 export function getProfile(): Profile {
   return profileData;
@@ -30,10 +56,10 @@ export function getProfile(): Profile {
 
 export function getTechnologies(params?: { skills?: boolean }): Technology[] {
   if (params?.skills === undefined) {
-    return technologies;
+    return TECHNOLOGIES;
   }
 
-  return technologies.filter((technology) => technology.showInSkills === params.skills);
+  return TECHNOLOGIES.filter((technology) => technology.showInSkills === params.skills);
 }
 
 export function getProjects(params?: { featured?: boolean }): Project[] {
@@ -42,7 +68,7 @@ export function getProjects(params?: { featured?: boolean }): Project[] {
     .map((project) => ({
       ...project,
       technologies: project.technologies.map((technologySlug) => {
-        const technology = technologiesBySlug.get(technologySlug);
+        const technology = TECHNOLOGIES_BY_SLUG.get(technologySlug);
 
         if (!technology) {
           throw new Error(
@@ -62,4 +88,32 @@ export function getPortfolio(): Portfolio {
     projects: getProjects(),
     technologies: getTechnologies(),
   };
+}
+
+export function getSkillGroups(): TechCategoryGroup[] {
+  const skills = getTechnologies({ skills: true });
+
+  return TECH_CATEGORY_ORDER.map((category) => ({
+    category,
+    label: TECH_CATEGORY_LABELS[category],
+    technologies: skills.filter((technology) => technology.category === category),
+  })).filter((group) => group.technologies.length > 0);
+}
+
+export function getProjectTechnologyCounts(): Record<string, number> {
+  const counts: Record<string, number> = {};
+
+  for (const project of getProjects()) {
+    const uniqueSlugs = new Set(project.technologies.map((technology) => technology.slug));
+
+    for (const slug of uniqueSlugs) {
+      counts[slug] = (counts[slug] ?? 0) + 1;
+    }
+  }
+
+  return counts;
+}
+
+export function getTotalCourseHours(courses: Course[]): number {
+  return courses.reduce((total, course) => total + course.hours, 0);
 }

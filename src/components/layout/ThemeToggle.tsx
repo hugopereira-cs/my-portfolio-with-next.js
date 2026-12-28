@@ -2,12 +2,13 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
-interface ThemeToggleProps {
+export interface ThemeToggleProps {
   className?: string;
 }
 
-export function ThemeToggle({ className = "" }: ThemeToggleProps) {
+export function ThemeToggle({ className }: ThemeToggleProps) {
   const [mounted, setMounted] = useState(false);
   const [isDark, setIsDark] = useState(false);
 
@@ -49,25 +50,22 @@ export function ThemeToggle({ className = "" }: ThemeToggleProps) {
     }
   };
 
+  const label = mounted
+    ? isDark
+      ? "Alternar para tema claro"
+      : "Alternar para tema escuro"
+    : "Alternar tema";
+
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={
-        mounted
-          ? isDark
-            ? "Alternar para tema claro"
-            : "Alternar para tema escuro"
-          : "Alternar tema"
-      }
-      title={
-        mounted
-          ? isDark
-            ? "Alternar para tema claro"
-            : "Alternar para tema escuro"
-          : "Alternar tema"
-      }
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-foreground/10 text-foreground/70 transition-colors hover:border-foreground/25 hover:bg-foreground/5 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 cursor-pointer ${className}`}
+      aria-label={label}
+      title={label}
+      className={twMerge(
+        "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-ink-secondary transition-colors hover:border-border-strong hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ground",
+        className
+      )}
     >
       {mounted ? (
         isDark ? (

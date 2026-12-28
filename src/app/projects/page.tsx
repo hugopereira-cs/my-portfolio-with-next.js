@@ -2,8 +2,10 @@ import { Suspense } from "react";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ProjectsSkeleton } from "@/components/projects/ProjectsSkeleton";
 import { TechnologyFilter } from "@/components/projects/TechnologyFilter";
+import { Button } from "@/components/ui/Button";
 import { PageContainer } from "@/components/ui/PageContainer";
-import { getProjects, getTechnologies } from "@/lib/data";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { getProjects, getProjectTechnologyCounts, getTechnologies } from "@/lib/data";
 
 export const metadata = {
   title: "Projetos",
@@ -17,33 +19,58 @@ async function ProjectsContent({ searchParams }: ProjectsPageProps) {
   const { tech } = await searchParams;
   const projects = getProjects();
   const technologies = getTechnologies();
+  const projectCounts = getProjectTechnologyCounts();
+  const availableTechnologies = technologies.filter(
+    (technology) => (projectCounts[technology.slug] ?? 0) > 0
+  );
+
   const selectedTech = typeof tech === "string" ? tech : "";
+  const selectedTechnology = technologies.find((technology) => technology.slug === selectedTech);
   const filteredProjects = selectedTech
     ? projects.filter((project) =>
         project.technologies.some((technology) => technology.slug === selectedTech)
       )
     : projects;
 
+  const projectCountLabel = `${filteredProjects.length} ${
+    filteredProjects.length === 1 ? "projeto" : "projetos"
+  }`;
+  const activeFilterLabel = selectedTechnology?.name ?? selectedTech;
+
   return (
     <>
       <TechnologyFilter
-        key={selectedTech}
-        technologies={technologies}
+        technologies={availableTechnologies}
         selectedTech={selectedTech}
+        projectCounts={projectCounts}
+        totalProjects={projects.length}
       />
 
+      <p className="mb-6 font-mono text-xs text-ink-muted" aria-live="polite">
+        {activeFilterLabel ? `${projectCountLabel} com ${activeFilterLabel}` : projectCountLabel}
+      </p>
+
       {filteredProjects.length > 0 ? (
-        <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {filteredProjects.map((project, index) => (
             <li key={project.slug}>
-              <ProjectCard project={project} loadImageEagerly={index === 0} />
+              <ProjectCard
+                project={project}
+                index={String(project.order).padStart(2, "0")}
+                loadImageEagerly={index === 0}
+              />
             </li>
           ))}
         </ul>
       ) : (
-        <p className="rounded-xl border border-foreground/10 px-5 py-8 text-center text-foreground/70">
-          Nenhum projeto encontrado para essa tecnologia.
-        </p>
+        <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-border bg-surface px-6 py-12 text-center">
+          <p className="text-sm text-ink-secondary sm:text-base">
+            Nenhum projeto encontrado para essa tecnologia.
+          </p>
+          <Button href="/projects" tone="outline" size="sm">
+            Ver todos os projetos
+          </Button>
+        </div>
       )}
     </>
   );
@@ -52,11 +79,15 @@ async function ProjectsContent({ searchParams }: ProjectsPageProps) {
 export default function ProjectsPage({ searchParams }: ProjectsPageProps) {
   return (
     <PageContainer className="py-10 sm:py-14">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Projetos</h1>
-        <p className="mt-3 max-w-2xl text-foreground/70">
-          Projetos desenvolvidos e as tecnologias utilizadas em cada um.
-        </p>
+      <header className="mb-8 border-b border-border pb-8 sm:mb-10">
+        <SectionHeading
+          scale="page"
+          index="02"
+          eyebrow="Projetos"
+          as="h1"
+          title="Projetos selecionados"
+          subtitle="Aplicações full stack, front-end e APIs construídas com foco em código limpo, testes e boa experiência."
+        />
       </header>
       <Suspense
         fallback={

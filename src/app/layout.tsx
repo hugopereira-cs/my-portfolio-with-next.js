@@ -22,6 +22,13 @@ const geistMono = localFont({
   display: "swap",
 });
 
+const sourceSerif4 = localFont({
+  src: "./fonts/source-serif-4-latin.woff2",
+  variable: "--font-source-serif-4",
+  weight: "400 700",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -58,7 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif4.variable} h-full antialiased`}
     >
       <body className={`${geistSans.className} min-h-full flex flex-col`}>
         <Script id="theme-script" strategy="beforeInteractive">
