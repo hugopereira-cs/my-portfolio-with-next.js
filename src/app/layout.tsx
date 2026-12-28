@@ -5,6 +5,14 @@ import Script from "next/script";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { getProfile } from "@/lib/data";
+import {
+  getDefaultDescription,
+  getDefaultSocialImage,
+  getStructuredData,
+  SITE_LOCALE,
+  serializeJsonLd,
+} from "@/lib/seo";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -29,34 +37,43 @@ const sourceSerif4 = localFont({
   display: "swap",
 });
 
+const PROFILE = getProfile();
+const DEFAULT_TITLE = `${PROFILE.name} | ${PROFILE.role}`;
+const DEFAULT_DESCRIPTION = getDefaultDescription(PROFILE);
+const SOCIAL_IMAGE = getDefaultSocialImage(PROFILE);
+const STRUCTURED_DATA_JSON = serializeJsonLd(getStructuredData());
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    template: "%s | Hugo Pereira",
-    default: "Hugo Pereira",
+    default: DEFAULT_TITLE,
+    template: `%s | ${PROFILE.name}`,
   },
-  description:
-    "Portfólio de Hugo Pereira, desenvolvedor full stack. Conheça meus projetos, habilidades e trajetória.",
+  description: DEFAULT_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  authors: [{ name: PROFILE.name, url: siteUrl }],
+  creator: PROFILE.name,
   openGraph: {
     type: "website",
-    locale: "pt_BR",
-    siteName: "Hugo Pereira",
-    title: "Hugo Pereira | Desenvolvedor Full Stack",
-    description:
-      "Conheça os projetos, habilidades e trajetória de Hugo Pereira, desenvolvedor full stack.",
-    images: [
-      {
-        url: "/images/banner.png",
-        alt: "Hugo Pereira, desenvolvedor full stack",
-      },
-    ],
+    locale: SITE_LOCALE,
+    url: "/",
+    siteName: PROFILE.name,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [SOCIAL_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hugo Pereira | Desenvolvedor Full Stack",
-    description:
-      "Conheça os projetos, habilidades e trajetória de Hugo Pereira, desenvolvedor full stack.",
-    images: ["/images/banner.png"],
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: SOCIAL_IMAGE.url,
+        alt: SOCIAL_IMAGE.alt,
+      },
+    ],
   },
 };
 
@@ -68,6 +85,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif4.variable} h-full antialiased`}
     >
       <body className={`${geistSans.className} min-h-full flex flex-col`}>
+        <script
+          type="application/ld+json"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD structured data is serialized with "<" escaped as \u003c
+          dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA_JSON }}
+        />
         <Script id="theme-script" strategy="beforeInteractive">
           {`try{var s=localStorage.getItem("theme");var p=window.matchMedia("(prefers-color-scheme: dark)").matches;if(s==="dark"||(!s&&p)){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}else{document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light";}}catch(e){}`}
         </Script>

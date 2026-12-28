@@ -6,10 +6,14 @@ import { PageContainer } from "@/components/ui/PageContainer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { getProfile } from "@/lib/data";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Contato",
-};
+  description:
+    "Entre em contato por e-mail, LinkedIn ou GitHub para conversar sobre oportunidades, projetos e desenvolvimento web.",
+  path: "/contact",
+});
 
 const CONTACT_ICON_MAP: Record<string, ContactCardIcon> = {
   email: "mail",

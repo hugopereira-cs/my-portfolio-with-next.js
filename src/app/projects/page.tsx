@@ -6,10 +6,14 @@ import { Button } from "@/components/ui/Button";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getProjects, getProjectTechnologyCounts, getTechnologies } from "@/lib/data";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Projetos",
-};
+  description:
+    "Projetos selecionados em desenvolvimento full stack, front-end e APIs, com filtro por tecnologia e links para aplicação e código-fonte.",
+  path: "/projects",
+});
 
 type ProjectsPageProps = {
   searchParams: Promise<{ tech?: string | string[] }>;

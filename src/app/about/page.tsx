@@ -7,10 +7,14 @@ import { PageContainer } from "@/components/ui/PageContainer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { getProfile, getSkillGroups, getTotalCourseHours } from "@/lib/data";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Sobre",
-};
+  description:
+    "Trajetória em Ciência da Computação, stack técnica completa por categoria, formação acadêmica, cursos complementares, idiomas e objetivo profissional.",
+  path: "/about",
+});
 
 const DEGREE_STATUS_LABELS: Record<string, string> = {
   in_progress: "Em andamento",
