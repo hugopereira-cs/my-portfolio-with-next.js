@@ -5,7 +5,6 @@ export type SectionHeadingLevel = "h1" | "h2" | "h3";
 export type SectionHeadingScale = "section" | "page" | "page-lg";
 
 export interface SectionHeadingProps {
-  index?: string;
   eyebrow?: string;
   title: string;
   subtitle?: string;
@@ -23,7 +22,6 @@ const SECTION_HEADING_SCALE_CLASSES: Record<SectionHeadingScale, string> = {
 };
 
 export function SectionHeading({
-  index,
   eyebrow,
   title,
   subtitle,
@@ -33,8 +31,6 @@ export function SectionHeading({
   action,
   className,
 }: SectionHeadingProps) {
-  const hasMeta = Boolean(index || eyebrow);
-
   return (
     <div
       className={twMerge(
@@ -43,11 +39,9 @@ export function SectionHeading({
       )}
     >
       <div className="space-y-2">
-        {hasMeta ? (
-          <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
-            {index ? <span className="font-medium text-accent">{index}</span> : null}
-            {index && eyebrow ? <span aria-hidden="true">·</span> : null}
-            {eyebrow ? <span>{eyebrow}</span> : null}
+        {eyebrow ? (
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-accent">
+            {eyebrow}
           </p>
         ) : null}
         <Heading

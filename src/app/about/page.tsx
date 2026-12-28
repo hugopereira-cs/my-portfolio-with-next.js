@@ -29,7 +29,6 @@ export default function AboutPage() {
       <header className="mb-10 sm:mb-12">
         <SectionHeading
           scale="page"
-          index="03"
           eyebrow="Sobre"
           as="h1"
           title="Sobre mim"
@@ -81,7 +80,6 @@ export default function AboutPage() {
       <section aria-labelledby="stack-heading" className="mt-14 sm:mt-16">
         <SectionHeading
           id="stack-heading"
-          index="01"
           eyebrow="Competências"
           title="Stack técnica"
           className="mb-8"
@@ -112,7 +110,6 @@ export default function AboutPage() {
       <section aria-labelledby="education-heading" className="mt-14 sm:mt-16">
         <SectionHeading
           id="education-heading"
-          index="02"
           eyebrow="Educação"
           title="Formação & Cursos"
           className="mb-8"
@@ -181,7 +178,6 @@ export default function AboutPage() {
       <section aria-labelledby="languages-next-heading" className="mt-14 sm:mt-16">
         <SectionHeading
           id="languages-next-heading"
-          index="03"
           eyebrow="Perfil"
           title="Idiomas & Próximo passo"
           className="mb-8"

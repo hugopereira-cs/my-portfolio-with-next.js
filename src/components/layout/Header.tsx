@@ -8,10 +8,10 @@ import { getProfile } from "@/lib/data";
 import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_ITEMS = [
-  { index: "01", href: "/", label: "Home" },
-  { index: "02", href: "/projects", label: "Projetos" },
-  { index: "03", href: "/about", label: "Sobre" },
-  { index: "04", href: "/contact", label: "Contato" },
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projetos" },
+  { href: "/about", label: "Sobre" },
+  { href: "/contact", label: "Contato" },
 ] as const;
 
 function getInitials(name: string): string {
@@ -89,7 +89,7 @@ export function Header() {
         <div className="flex items-center gap-2 md:gap-4">
           <nav aria-label="Navegação principal" className="hidden md:block">
             <ul className="flex items-center gap-1">
-              {NAV_ITEMS.map(({ index, href, label }) => {
+              {NAV_ITEMS.map(({ href, label }) => {
                 const isActive = isRouteActive(pathname, href);
 
                 return (
@@ -97,20 +97,12 @@ export function Header() {
                     <Link
                       href={href}
                       aria-current={isActive ? "page" : undefined}
-                      className={`relative inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ground ${
+                      className={`relative inline-flex items-center rounded-md px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ground ${
                         isActive
                           ? "font-medium text-ink"
                           : "text-ink-secondary hover:bg-surface-subtle hover:text-ink"
                       }`}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={`font-mono text-[11px] ${
-                          isActive ? "font-medium text-accent" : "text-ink-muted"
-                        }`}
-                      >
-                        {index}
-                      </span>
                       <span>{label}</span>
                       {isActive ? (
                         <span
@@ -153,7 +145,7 @@ export function Header() {
           className="border-t border-border bg-ground md:hidden"
         >
           <ul className="mx-auto flex w-full max-w-[1040px] flex-col gap-1 px-5 py-4 sm:px-6">
-            {NAV_ITEMS.map(({ index, href, label }) => {
+            {NAV_ITEMS.map(({ href, label }) => {
               const isActive = isRouteActive(pathname, href);
 
               return (
@@ -168,17 +160,7 @@ export function Header() {
                         : "border-transparent text-ink-secondary hover:border-border hover:bg-surface hover:text-ink"
                     }`}
                   >
-                    <span className="flex items-center gap-3">
-                      <span
-                        aria-hidden="true"
-                        className={`font-mono text-xs ${
-                          isActive ? "font-medium text-accent" : "text-ink-muted"
-                        }`}
-                      >
-                        {index}
-                      </span>
-                      <span className="font-display text-lg font-medium leading-none">{label}</span>
-                    </span>
+                    <span className="font-display text-lg font-medium leading-none">{label}</span>
                     {isActive ? (
                       <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
                     ) : null}

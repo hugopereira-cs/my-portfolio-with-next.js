@@ -22,7 +22,7 @@ beforeEach(() => {
 });
 
 describe("Header", () => {
-  it("renders the editorial signature and the 4 numbered navigation links", () => {
+  it("renders the editorial signature and the 4 navigation links without decorative numbers", () => {
     render(<Header />);
 
     expect(screen.getByText("HP")).toBeTruthy();
@@ -39,11 +39,12 @@ describe("Header", () => {
       "/contact",
     ]);
     expect(links.map((link) => link.textContent?.trim())).toEqual([
-      "01Home",
-      "02Projetos",
-      "03Sobre",
-      "04Contato",
+      "Home",
+      "Projetos",
+      "Sobre",
+      "Contato",
     ]);
+    expect(within(desktopNav).queryByText(/^(01|02|03|04)$/)).toBeNull();
   });
 
   it('marks only the active route with aria-current="page"', () => {
@@ -83,7 +84,15 @@ describe("Header", () => {
 
     const mobileNav = screen.getByRole("navigation", { name: "Navegação móvel" });
     expect(mobileNav.id).toBe("mobile-nav");
-    expect(within(mobileNav).getAllByRole("link")).toHaveLength(4);
+    const mobileLinks = within(mobileNav).getAllByRole("link");
+    expect(mobileLinks).toHaveLength(4);
+    expect(mobileLinks.map((link) => link.textContent?.trim())).toEqual([
+      "Home",
+      "Projetos",
+      "Sobre",
+      "Contato",
+    ]);
+    expect(within(mobileNav).queryByText(/^(01|02|03|04)$/)).toBeNull();
     expect(
       within(mobileNav).getByRole("link", { name: "Sobre" }).getAttribute("aria-current")
     ).toBe("page");

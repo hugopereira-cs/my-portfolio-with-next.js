@@ -82,7 +82,6 @@ export default function ProjectsPage({ searchParams }: ProjectsPageProps) {
       <header className="mb-8 border-b border-border pb-8 sm:mb-10">
         <SectionHeading
           scale="page"
-          index="02"
           eyebrow="Projetos"
           as="h1"
           title="Projetos selecionados"

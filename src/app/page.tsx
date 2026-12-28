@@ -16,11 +16,10 @@ export default function Home() {
     <PageContainer className="flex flex-col gap-16 py-8 sm:gap-24 sm:py-12">
       <HeroSection profile={profile} />
 
-      {/* 01 · Projetos em destaque */}
+      {/* Projetos em destaque */}
       <section aria-labelledby="featured-projects-heading" className="flex flex-col gap-8">
         <SectionHeading
           id="featured-projects-heading"
-          index="01"
           eyebrow="Projetos em destaque"
           title="Projetos selecionados"
           subtitle="Aplicações que representam meu trabalho recente em front-end, back-end e arquitetura web."
@@ -50,11 +49,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 02 · Stack principal */}
+      {/* Stack principal */}
       <section aria-labelledby="stack-heading" className="flex flex-col gap-8">
         <SectionHeading
           id="stack-heading"
-          index="02"
           eyebrow="Stack principal"
           title="Tecnologias do dia a dia"
           subtitle="Base técnica utilizada para desenvolver interfaces responsivas, APIs e bancos de dados."
@@ -92,14 +90,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 03 · Vamos conversar */}
+      {/* Vamos conversar */}
       <section aria-labelledby="contact-cta-heading">
         <div className="flex flex-col gap-6 rounded-2xl border border-border bg-surface p-6 sm:p-8 md:flex-row md:items-end md:justify-between">
           <div className="flex max-w-2xl flex-col gap-3">
-            <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
-              <span className="font-medium text-accent">03</span>
-              <span aria-hidden="true">·</span>
-              <span>Vamos conversar</span>
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-accent">
+              Vamos conversar
             </p>
             <h2
               id="contact-cta-heading"

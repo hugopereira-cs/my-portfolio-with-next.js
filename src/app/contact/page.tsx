@@ -31,7 +31,6 @@ export default function ContactPage() {
       <header className="mb-10 sm:mb-12">
         <SectionHeading
           scale="page"
-          index="04"
           eyebrow="Contato"
           as="h1"
           title="Vamos conversar"
