@@ -1,36 +1,6 @@
 import { twMerge } from "tailwind-merge";
+import { TechIcon } from "@/components/ui/TechIcon";
 import type { Technology } from "@/types";
-
-const SKILL_CODES: Record<string, string> = {
-  javascript: "JS",
-  typescript: "TS",
-  python: "PY",
-  html5: "H5",
-  css3: "C3",
-  nextjs: "NX",
-  react: "RE",
-  tailwindcss: "TW",
-  nodejs: "ND",
-  express: "EX",
-  supabase: "SB",
-  mongodb: "MG",
-  postgresql: "PG",
-  git: "GT",
-  github: "GH",
-  cypress: "CY",
-  vitest: "VT",
-};
-
-function getSkillCode(technology: Technology): string {
-  const mappedCode = SKILL_CODES[technology.slug];
-
-  if (mappedCode) {
-    return mappedCode;
-  }
-
-  const normalizedName = technology.name.replace(/[^a-zA-Z0-9]/g, "");
-  return (normalizedName || technology.slug).slice(0, 2).toUpperCase();
-}
 
 export interface SkillItemProps {
   technology: Technology;
@@ -38,8 +8,6 @@ export interface SkillItemProps {
 }
 
 export function SkillItem({ technology, className }: SkillItemProps) {
-  const code = getSkillCode(technology);
-
   return (
     <div
       className={twMerge(
@@ -49,9 +17,9 @@ export function SkillItem({ technology, className }: SkillItemProps) {
     >
       <span
         aria-hidden="true"
-        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-subtle font-mono text-xs font-medium tracking-tight text-accent"
+        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-subtle text-ink"
       >
-        {code}
+        <TechIcon slug={technology.slug} className="h-[18px] w-[18px]" />
       </span>
       <span className="truncate text-sm font-medium text-ink">{technology.name}</span>
     </div>

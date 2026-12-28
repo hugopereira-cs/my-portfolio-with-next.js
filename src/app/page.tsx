@@ -83,7 +83,7 @@ export default function Home() {
               <ul aria-label={`Tecnologias de ${group.label}`} className="flex flex-wrap gap-2">
                 {group.technologies.map((technology) => (
                   <li key={technology.slug}>
-                    <TechTag label={technology.name} />
+                    <TechTag slug={technology.slug} label={technology.name} />
                   </li>
                 ))}
               </ul>

@@ -54,7 +54,7 @@ export function ProjectCard({
         >
           {project.technologies.map((technology) => (
             <li key={technology.slug}>
-              <TechTag label={technology.name} tone="neutral" />
+              <TechTag slug={technology.slug} label={technology.name} tone="neutral" />
             </li>
           ))}
         </ul>
